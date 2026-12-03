@@ -1,0 +1,24 @@
+{
+  "name": "blog-editor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Shopify-style edit view for the Blog collection type.",
+  "strapi": {
+    "kind": "plugin",
+    "name": "blog-editor",
+    "displayName": "Blog editor",
+    "description": "Shopify-style edit view for the Blog collection type."
+  },
+  "exports": {
+    "./strapi-admin": {
+      "source": "./admin/src/index.ts",
+      "import": "./admin/src/index.ts",
+      "default": "./admin/src/index.ts"
+    },
+    "./strapi-server": {
+      "require": "./strapi-server.js",
+      "default": "./strapi-server.js"
+    },
+    "./package.json": "./package.json"
+  }
+}

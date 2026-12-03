@@ -1,0 +1,15 @@
+{
+  "kind": "collectionType",
+  "collectionName": "comments",
+  "info": { "singularName": "comment", "pluralName": "comments", "displayName": "Comment" },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "authorName":  { "type": "string" },
+    "authorEmail": { "type": "email", "private": true },
+    "bodyHtml":    { "type": "text" },
+    "status":      { "type": "enumeration", "enum": ["PUBLISHED", "PENDING", "UNAPPROVED", "SPAM", "REMOVED"], "default": "PUBLISHED" },
+    "originalCreatedAt": { "type": "datetime" },
+    "shopifyId":   { "type": "string", "unique": true },
+    "article": { "type": "relation", "relation": "manyToOne", "target": "api::article.article", "inversedBy": "comments" }
+  }
+}

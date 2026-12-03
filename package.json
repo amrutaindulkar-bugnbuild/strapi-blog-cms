@@ -16,13 +16,18 @@
     "upgrade:dry": "npx @strapi/upgrade latest --dry"
   },
   "dependencies": {
+    "@_sh/strapi-plugin-ckeditor": "^8.0.0",
+    "@neon/config": "^1.14.13",
+    "@neon/env": "^2.1.16",
     "@strapi/database": "5.64.0",
     "@strapi/plugin-cloud": "5.64.0",
     "@strapi/plugin-users-permissions": "5.64.0",
+    "@strapi/provider-upload-cloudinary": "^5.64.0",
     "@strapi/strapi": "5.64.0",
     "better-sqlite3": "12.11.1",
     "fs-extra": "^10.0.0",
     "mime-types": "^2.1.27",
+    "pg": "^8.23.1",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
     "react-router-dom": "^6.30.3",

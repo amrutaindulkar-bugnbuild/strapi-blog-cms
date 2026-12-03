@@ -1,0 +1,45 @@
+{
+  "kind": "collectionType",
+  "collectionName": "blogs",
+  "info": {
+    "singularName": "blog",
+    "pluralName": "blogs",
+    "displayName": "Blog"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "title": {
+      "type": "customField",
+      "customField": "plugin::blog-editor.blog-title",
+      "required": true
+    },
+    "handle": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "seoTitle": {
+      "type": "customField",
+      "customField": "plugin::blog-editor.seo-listing"
+    },
+    "seoDescription": {
+      "type": "text"
+    },
+    "articles": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::article.article",
+      "mappedBy": "blog"
+    },
+    "commentPolicy": {
+      "type": "enumeration",
+      "enum": ["disabled", "moderated", "allowed"],
+      "default": "disabled"
+    },
+    "templateSuffix": {
+      "type": "string"
+    }
+  }
+}

@@ -4,8 +4,7 @@
   "info": {
     "singularName": "article",
     "pluralName": "articles",
-    "displayName": "Article",
-    "description": "Create your blog content"
+    "displayName": "Blog post"
   },
   "options": {
     "draftAndPublish": true
@@ -13,37 +12,76 @@
   "pluginOptions": {},
   "attributes": {
     "title": {
-      "type": "string"
+      "type": "string",
+      "required": true
     },
-    "description": {
-      "type": "text",
-      "maxLength": 80
+    "excerpt": {
+      "type": "customField",
+      "customField": "plugin::shopify-editor.excerpt",
+      "options": {
+        "preset": "shopifyExcerpt"
+      }
     },
-    "slug": {
-      "type": "uid",
-      "targetField": "title"
-    },
-    "cover": {
+    "image": {
       "type": "media",
       "multiple": false,
-      "required": false,
-      "allowedTypes": ["images", "files", "videos"]
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "imageAlt": {
+      "type": "string"
     },
     "author": {
+      "type": "string"
+    },
+    "blog": {
       "type": "relation",
       "relation": "manyToOne",
-      "target": "api::author.author",
+      "target": "api::blog.blog",
       "inversedBy": "articles"
     },
-    "category": {
+    "tags": {
       "type": "relation",
-      "relation": "manyToOne",
-      "target": "api::category.category",
+      "relation": "manyToMany",
+      "target": "api::tag.tag",
       "inversedBy": "articles"
     },
-    "blocks": {
-      "type": "dynamiczone",
-      "components": ["shared.media", "shared.quote", "shared.rich-text", "shared.slider"]
+    "publishedDate": {
+      "type": "datetime"
+    },
+    "themeTemplate": {
+      "type": "string"
+    },
+    "seoTitle": {
+      "type": "string"
+    },
+    "seoDescription": {
+      "type": "text"
+    },
+    "handle": {
+      "type": "string",
+      "required": true
+    },
+    "comments": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::comment.comment",
+      "mappedBy": "article"
+    },
+    "shopifyId": {
+      "type": "string",
+      "unique": true
+    },
+    "oldUrl": {
+      "type": "string"
+    },
+    "content": {
+      "type": "customField",
+      "customField": "plugin::ckeditor5.CKEditor",
+      "options": {
+        "preset": "shopifyHtml"
+      }
     }
   }
 }
