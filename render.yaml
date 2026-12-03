@@ -1,0 +1,68 @@
+# Render Blueprint for the Strapi CMS.
+# Render dashboard -> New -> Blueprint -> pick this repo. Values marked `sync: false`
+# are asked for once in the dashboard (they are secrets and are not stored in git).
+services:
+  - type: web
+    name: strapi-blog-cms
+    runtime: node
+    # Strapi needs more memory than the free / starter instances (512 MB) offer for a stable
+    # admin build and runtime; "standard" has 2 GB.
+    plan: standard
+    region: singapore
+    branch: main
+    autoDeploy: true # every push to main redeploys
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    healthCheckPath: /_health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: HOST
+        value: 0.0.0.0
+      - key: IS_PROXIED
+        value: "true"
+      - key: PUBLIC_URL
+        sync: false # e.g. https://strapi-blog-cms.onrender.com
+
+      # Strapi secrets: generated once by Render (keep them the same afterwards,
+      # or existing admin sessions / API tokens / encrypted values stop working).
+      - key: APP_KEYS
+        sync: false # comma-separated, e.g. the APP_KEYS from your local .env
+      - key: API_TOKEN_SALT
+        generateValue: true
+      - key: ADMIN_JWT_SECRET
+        generateValue: true
+      - key: TRANSFER_TOKEN_SALT
+        generateValue: true
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ENCRYPTION_KEY
+        sync: false # use the same value as locally if API tokens were created with it
+
+      # Database (Neon Postgres)
+      - key: DATABASE_CLIENT
+        value: postgres
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_URL_UNPOOLED
+        sync: false
+      - key: DATABASE_SSL
+        value: "true"
+      - key: DATABASE_SSL_REJECT_UNAUTHORIZED
+        value: "true"
+
+      # Media uploads (Cloudinary)
+      - key: CLOUDINARY_NAME
+        sync: false
+      - key: CLOUDINARY_KEY
+        sync: false
+      - key: CLOUDINARY_SECRET
+        sync: false
+
+      # Optional: search preview in the Blog post editor
+      - key: SHOPIFY_EDITOR_SITE_NAME
+        sync: false
+      - key: SHOPIFY_EDITOR_SITE_URL
+        sync: false
